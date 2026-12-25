@@ -8,24 +8,151 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - uses: actions/setup-java@v4
+      - name: Set up JDK 17
+        uses: actions/setup-java@v4
         with:
           distribution: 'temurin'
           java-version: '17'
 
-      - uses: android-actions/setup-android@v3
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
         with:
           packages: 'platform-tools platforms;android-34 build-tools;34.0.0'
 
-      - uses: gradle/actions/setup-gradle@v3
+      - name: Setup Gradle 8.2
+        uses: gradle/actions/setup-gradle@v3
         with:
           gradle-version: '8.2'
 
-      - run: gradle assembleDebug --no-daemon --stacktrace
+      - name: Ensure resource folders
+        run: |
+          mkdir -p app/src/main/res/values
+          mkdir -p app/src/main/res/drawable
+          mkdir -p app/src/main/res/layout
+          mkdir -p app/src/main/res/mipmap-anydpi-v26
+          mkdir -p app/src/main/res/mipmap-mdpi
+          mkdir -p app/src/main/res/mipmap-hdpi
+          mkdir -p app/src/main/res/mipmap-xhdpi
+          mkdir -p app/src/main/res/mipmap-xxhdpi
+          mkdir -p app/src/main/res/mipmap-xxxhdpi
+          mkdir -p app/src/main/res/xml
 
-      - uses: actions/upload-artifact@v4
+      - name: Write colors.xml
+        run: |
+          cat > app/src/main/res/values/colors.xml << 'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <color name="yellow">#FFD700</color>
+              <color name="yellow_dark">#FFC400</color>
+              <color name="black">#000000</color>
+              <color name="black_soft">#121212</color>
+              <color name="white">#FFFFFF</color>
+          </resources>
+          EOF
+
+      - name: Write strings.xml
+        run: |
+          cat > app/src/main/res/values/strings.xml << 'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <string name="app_name">BananaX</string>
+              <string name="make_by">MAKE BY: JARx</string>
+              <string name="key_hint">Masukkan Key</string>
+              <string name="login_btn">MASUK</string>
+              <string name="sensi_x">Sensitivitas X</string>
+              <string name="sensi_y">Sensitivitas Y</string>
+              <string name="activate_shizuku">Aktifkan Shizuku</string>
+              <string name="start_tune">START TUNE</string>
+          </resources>
+          EOF
+
+      - name: Write themes.xml
+        run: |
+          cat > app/src/main/res/values/themes.xml << 'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <resources>
+              <style name="Theme.BananaX" parent="android:Theme.Material.NoActionBar">
+                  <item name="android:windowBackground">@color/black</item>
+                  <item name="android:statusBarColor">@color/black</item>
+                  <item name="android:navigationBarColor">@color/black</item>
+                  <item name="android:colorAccent">@color/yellow</item>
+              </style>
+          </resources>
+          EOF
+
+      - name: Write backup_rules.xml
+        run: |
+          cat > app/src/main/res/xml/backup_rules.xml << 'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <full-backup-content>
+              <exclude domain="sharedpref" path="."/>
+          </full-backup-content>
+          EOF
+
+      - name: Write drawable icons
+        run: |
+          cat > app/src/main/res/drawable/ic_bananax.xml << 'EOF'
+          <vector xmlns:android="http://schemas.android.com/apk/res/android"
+              android:width="108dp"
+              android:height="108dp"
+              android:viewportWidth="108"
+              android:viewportHeight="108">
+              <path android:fillColor="#FFD700"
+                  android:pathData="M54,20 C70,20 80,35 80,54 C80,73 70,88 54,88 C38,88 28,73 28,54 C28,35 38,20 54,20 Z"/>
+              <path android:fillColor="#000000"
+                  android:pathData="M42,48 L66,48 L66,60 L42,60 Z"/>
+          </vector>
+          EOF
+
+          cat > app/src/main/res/drawable/bg_card.xml << 'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+              <solid android:color="#121212"/>
+              <stroke android:width="1dp" android:color="#FFD700"/>
+              <corners android:radius="10dp"/>
+          </shape>
+          EOF
+
+      - name: Write adaptive launcher icon
+        run: |
+          cat > app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml << 'EOF'
+          <?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@color/black"/>
+              <foreground android:drawable="@drawable/ic_bananax"/>
+          </adaptive-icon>
+          EOF
+
+      - name: Write PNG fallbacks
+        run: |
+          B64="iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+          for d in mdpi hdpi xhdpi xxhdpi xxxhdpi; do
+            echo "$B64" | base64 -d > app/src/main/res/mipmap-$d/ic_launcher.png
+          done
+
+      - name: Ensure layouts exist
+        run: |
+          if [ ! -f app/src/main/res/layout/activity_login.xml ]; then
+            echo "ERROR: activity_login.xml missing" && exit 1
+          fi
+          if [ ! -f app/src/main/res/layout/activity_main.xml ]; then
+            echo "ERROR: activity_main.xml missing" && exit 1
+          fi
+          if [ ! -f app/src/main/res/layout/activity_game_space.xml ]; then
+            echo "ERROR: activity_game_space.xml missing" && exit 1
+          fi
+          if [ ! -f app/src/main/res/layout/item_game.xml ]; then
+            echo "ERROR: item_game.xml missing" && exit 1
+          fi
+
+      - name: Build Debug APK
+        run: gradle assembleDebug --no-daemon --stacktrace
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
         with:
           name: BananaX-apk
           path: app/build/outputs/apk/debug/app-debug.apk
