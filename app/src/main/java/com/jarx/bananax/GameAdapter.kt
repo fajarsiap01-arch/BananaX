@@ -29,15 +29,15 @@ class GameAdapter(
     }
 
     override fun onBindViewHolder(holder: VH, position: Int) {
-        val it = items[position]
-        holder.name.text = it.name
-        holder.pkg.text = it.pkg
-        if (it.iconBytes != null) {
-            val bm = BitmapFactory.decodeByteArray(it.iconBytes, 0, it.iconBytes.size)
+        val item = items[position]
+        holder.name.text = item.name
+        holder.pkg.text = item.pkg
+        if (item.iconBytes != null) {
+            val bm = BitmapFactory.decodeByteArray(item.iconBytes, 0, item.iconBytes.size)
             if (bm != null) holder.icon.setImageBitmap(bm)
         }
-        holder.btnLaunch.setOnClickListener { onLaunch(it) }
-        holder.btnRemove.setOnClickListener { onRemove(it) }
+        holder.btnLaunch.setOnClickListener { onLaunch(item) }
+        holder.btnRemove.setOnClickListener { onRemove(item) }
     }
 
     override fun getItemCount(): Int = items.size
