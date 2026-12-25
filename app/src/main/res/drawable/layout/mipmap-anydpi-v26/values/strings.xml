@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BananaX</string>
+    <string name="make_by">MAKE BY: JARx</string>
+    <string name="login_title">BananaX Login</string>
+    <string name="key_hint">Masukkan Key</string>
+    <string name="login_btn">MASUK</string>
+    <string name="sensi_x">Sensitivitas X</string>
+    <string name="sensi_y">Sensitivitas Y</string>
+    <string name="activate_shizuku">Aktifkan Shizuku</string>
+    <string name="start_tune">START TUNE</string>
+</resources>
