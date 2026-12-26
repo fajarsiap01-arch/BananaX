@@ -17,6 +17,7 @@ class OverlayService : Service() {
     private val wm get() = getSystemService(WINDOW_SERVICE) as WindowManager
     private val prefs get() = getSharedPreferences("bananax", MODE_PRIVATE)
     private var expanded = false
+    private var onLeft = false
     private val yellow = Color.parseColor("#FFD600")
     private fun dp(n: Int) = (n * resources.displayMetrics.density).toInt()
     private fun bg(color: Int) = GradientDrawable().apply {
@@ -44,6 +45,9 @@ class OverlayService : Service() {
         header.setOnClickListener { expanded = !expanded; showPanel() }
         box.addView(header)
         if (expanded) {
+            val side = label(if (onLeft) "Pindah ke kanan" else "Pindah ke kiri")
+            side.setOnClickListener { onLeft = !onLeft; showPanel() }
+            box.addView(side)
             box.addView(label("Preset sensi lokal"))
             for (axis in listOf("X", "Y")) {
                 val key = "preset$axis"
@@ -72,7 +76,7 @@ class OverlayService : Service() {
             WindowManager.LayoutParams.WRAP_CONTENT, WindowManager.LayoutParams.WRAP_CONTENT,
             WindowManager.LayoutParams.TYPE_APPLICATION_OVERLAY,
             WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE, PixelFormat.TRANSLUCENT
-        ).apply { gravity = Gravity.TOP or Gravity.END; y = dp(100) }
+        ).apply { gravity = Gravity.TOP or (if (onLeft) Gravity.START else Gravity.END); y = dp(100) }
         try { wm.addView(box, params); overlay = box } catch (_: Exception) { stopSelf() }
     }
     override fun onDestroy() {
