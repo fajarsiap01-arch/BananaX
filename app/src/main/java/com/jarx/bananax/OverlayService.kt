@@ -41,7 +41,7 @@ class OverlayService : Service() {
             background = bg(Color.parseColor("#F0121212"))
             setPadding(dp(8), dp(8), dp(8), dp(8))
         }
-        val header = label(if (expanded) "BananaX  •  Tutup" else "🍌X  BananaX")
+        val header = label(if (expanded) "BANANAX  /  TUTUP" else "BX  •  MENU")
         header.setOnClickListener { expanded = !expanded; showPanel() }
         box.addView(header)
         if (expanded) {
@@ -56,6 +56,8 @@ class OverlayService : Service() {
                 box.addView(caption)
                 val slider = SeekBar(this).apply {
                     max = 100; progress = value
+                    progressTintList = android.content.res.ColorStateList.valueOf(yellow)
+                    thumbTintList = android.content.res.ColorStateList.valueOf(yellow)
                     setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
                         override fun onProgressChanged(s: SeekBar?, p: Int, user: Boolean) {
                             caption.text = "$axis: $p"
@@ -67,6 +69,12 @@ class OverlayService : Service() {
                 }
                 box.addView(slider, LinearLayout.LayoutParams(dp(220), dp(44)))
             }
+            val reset = label("Reset X/Y")
+            reset.setOnClickListener {
+                prefs.edit().putInt("presetX", 50).putInt("presetY", 50).apply()
+                showPanel()
+            }
+            box.addView(reset)
             box.addView(label("Preset saja; atur sensi di game."))
             val close = label("Hentikan overlay")
             close.setOnClickListener { stopSelf() }
