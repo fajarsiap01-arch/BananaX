@@ -38,17 +38,17 @@ class OverlayService : Service() {
         overlay = null
         val box = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
-            background = bg(Color.parseColor("#F0121212"))
+            background = bg(Color.parseColor("#F0080808"))
             setPadding(dp(8), dp(8), dp(8), dp(8))
         }
-        val header = label(if (expanded) "BANANAX  /  TUTUP" else "BX  •  MENU")
+        val header = label(if (expanded) "BANANAX  /  TUTUP PANEL" else "BX  /  MENU")
         header.setOnClickListener { expanded = !expanded; showPanel() }
         box.addView(header)
         if (expanded) {
             val side = label(if (onLeft) "Pindah ke kanan" else "Pindah ke kiri")
             side.setOnClickListener { onLeft = !onLeft; showPanel() }
             box.addView(side)
-            box.addView(label("Preset sensi lokal"))
+            box.addView(label("PRESET  /  X-Y"))
             for (axis in listOf("X", "Y")) {
                 val key = "preset$axis"
                 val value = prefs.getInt(key, 50)
@@ -75,7 +75,7 @@ class OverlayService : Service() {
                 showPanel()
             }
             box.addView(reset)
-            box.addView(label("Preset saja; atur sensi di game."))
+            box.addView(label("Lokal • atur sensi di game"))
             val close = label("Hentikan overlay")
             close.setOnClickListener { stopSelf() }
             box.addView(close)
