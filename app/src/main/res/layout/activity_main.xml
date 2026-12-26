@@ -1,136 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/black">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:padding="24dp">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <TextView
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="🍌 BananaX"
-                android:textColor="@color/yellow"
-                android:textSize="28sp"
-                android:textStyle="bold"/>
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/make_by"
-                android:textColor="@color/yellow"
-                android:textSize="11sp"/>
-        </LinearLayout>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="28dp"
-            android:text="@string/sensi_x"
-            android:textColor="@color/white"/>
-
-        <TextView
-            android:id="@+id/xVal"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="100"
-            android:textColor="@color/yellow"
-            android:textSize="22sp"
-            android:textStyle="bold"/>
-
-        <SeekBar
-            android:id="@+id/sliderX"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:max="200"
-            android:progress="100"
-            android:progressTint="@color/yellow"
-            android:thumbTint="@color/yellow"/>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:text="@string/sensi_y"
-            android:textColor="@color/white"/>
-
-        <TextView
-            android:id="@+id/yVal"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="100"
-            android:textColor="@color/yellow"
-            android:textSize="22sp"
-            android:textStyle="bold"/>
-
-        <SeekBar
-            android:id="@+id/sliderY"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:max="200"
-            android:progress="100"
-            android:progressTint="@color/yellow"
-            android:thumbTint="@color/yellow"/>
-
-        <Button
-            android:id="@+id/btnGameSpace"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="24dp"
-            android:backgroundTint="@color/yellow"
-            android:text="GAME SPACE"
-            android:textColor="@color/black"
-            android:textStyle="bold"/>
-
-        <Button
-            android:id="@+id/btnGraphics"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="12dp"
-            android:backgroundTint="@color/black_soft"
-            android:strokeColor="@color/yellow"
-            android:strokeWidth="2dp"
-            android:text="GRAFIK ANGLE / LOW"
-            android:textColor="@color/yellow"/>
-
-        <Button
-            android:id="@+id/btnShizuku"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="12dp"
-            android:backgroundTint="@color/yellow"
-            android:text="@string/activate_shizuku"
-            android:textColor="@color/black"
-            android:textStyle="bold"/>
-
-        <Button
-            android:id="@+id/btnStart"
-            android:layout_width="match_parent"
-            android:layout_height="52dp"
-            android:layout_marginTop="12dp"
-            android:backgroundTint="@color/black_soft"
-            android:strokeColor="@color/yellow"
-            android:strokeWidth="2dp"
-            android:text="@string/start_tune"
-            android:textColor="@color/yellow"/>
-
-        <TextView
-            android:id="@+id/statusText"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:textColor="@color/yellow"
-            android:textSize="12sp"/>
-    </LinearLayout>
-</ScrollView>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:background="@color/black" android:fillViewport="true">
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="20dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="BANANAX  /  CONTROL CENTER" android:textColor="@color/yellow" android:textSize="12sp" android:letterSpacing="0.12" android:textStyle="bold"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="8dp" android:text="Dashboard" android:textColor="@color/white" android:textSize="34sp" android:textStyle="bold"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/make_by" android:textColor="@color/muted" android:textSize="12sp"/>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="22dp" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="16dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="01  /  GAME LIBRARY" android:textColor="@color/yellow" android:textStyle="bold" android:textSize="12sp"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Kelola dan buka game terpasang." android:textColor="@color/white" android:textSize="15sp"/>
+<Button android:id="@+id/btnGameSpace" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="12dp" android:text="Buka Game Space" android:backgroundTint="@color/yellow" android:textColor="@color/black"/>
+</LinearLayout>
+<LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp" android:orientation="vertical" android:background="@drawable/bg_card" android:padding="16dp">
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="02  /  POINTER SPEED" android:textColor="@color/yellow" android:textStyle="bold" android:textSize="12sp"/>
+<TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="Kecepatan pointer sistem (bukan sensitivitas sentuh game)." android:textColor="@color/white" android:textSize="14sp"/>
+<TextView android:id="@+id/xVal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:text="0" android:textColor="@color/yellow" android:textSize="24sp" android:textStyle="bold"/>
+<SeekBar android:id="@+id/sliderX" android:layout_width="match_parent" android:layout_height="wrap_content" android:max="14" android:progress="7" android:progressTint="@color/yellow" android:thumbTint="@color/yellow"/>
+<Button android:id="@+id/btnStart" android:layout_width="match_parent" android:layout_height="50dp" android:text="Terapkan pointer" android:backgroundTint="@color/yellow" android:textColor="@color/black"/>
+</LinearLayout>
+<Button android:id="@+id/btnShizuku" android:layout_width="match_parent" android:layout_height="52dp" android:layout_marginTop="14dp" android:text="Hubungkan Shizuku" android:backgroundTint="@color/black_soft" android:textColor="@color/yellow"/>
+<Button android:id="@+id/btnGraphics" android:layout_width="match_parent" android:layout_height="52dp" android:text="Pengaturan tampilan Android" android:backgroundTint="@color/black_soft" android:textColor="@color/yellow"/>
+<TextView android:id="@+id/statusText" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="12dp" android:textColor="@color/muted" android:textSize="13sp"/>
+</LinearLayout></ScrollView>
