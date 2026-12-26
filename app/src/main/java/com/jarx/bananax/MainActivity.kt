@@ -11,6 +11,22 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         val status = findViewById<TextView>(R.id.statusText)
+        val parent = status.parent as LinearLayout
+        val overlayButton = Button(this).apply {
+            text = "Buka panel preset mengambang"
+            setTextColor(android.graphics.Color.BLACK)
+            backgroundTintList = android.content.res.ColorStateList.valueOf(android.graphics.Color.parseColor("#FFD600"))
+            setOnClickListener {
+                if (!Settings.canDrawOverlays(this@MainActivity)) {
+                    runCatching { startActivity(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, android.net.Uri.parse("package:$packageName"))) }
+                        .onFailure { status.text = "Izin overlay tidak tersedia" }
+                } else {
+                    runCatching { startService(Intent(this@MainActivity, OverlayService::class.java)) }
+                        .onFailure { status.text = "Gagal membuka overlay" }
+                }
+            }
+        }
+        parent.addView(overlayButton, parent.indexOfChild(status))
         val slider = findViewById<SeekBar>(R.id.sliderX)
         val value = findViewById<TextView>(R.id.xVal)
         slider.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
