@@ -17,7 +17,7 @@ class OverlayService : Service() {
     private val wm get() = getSystemService(WINDOW_SERVICE) as WindowManager
     private val prefs get() = getSharedPreferences("bananax", MODE_PRIVATE)
     private var expanded = false
-    private var onLeft = false
+    private var onLeft = true
     private val yellow = Color.parseColor("#FFD600")
     private fun dp(n: Int) = (n * resources.displayMetrics.density).toInt()
     private fun bg(color: Int) = GradientDrawable().apply {
@@ -41,7 +41,7 @@ class OverlayService : Service() {
             background = bg(Color.parseColor("#F0121212"))
             setPadding(dp(8), dp(8), dp(8), dp(8))
         }
-        val header = label(if (expanded) "BananaX  •  Tutup" else "BX")
+        val header = label(if (expanded) "BananaX  •  Tutup" else "🍌X  BananaX")
         header.setOnClickListener { expanded = !expanded; showPanel() }
         box.addView(header)
         if (expanded) {
